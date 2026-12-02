@@ -39,6 +39,9 @@ jobs:
       - name: Build library
         run: pnpm build
 
+      - name: Build toolkit and plugins
+        run: pnpm --filter @tradingview/lwc-toolkit --filter "@tradingview/lwc-plugin-*" build
+
       - name: Run E2E coverage
         env:
           NO_SANDBOX: 'true'
