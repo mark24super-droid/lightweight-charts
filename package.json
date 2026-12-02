@@ -67,6 +67,7 @@
     "@types/express": "5.0.1",
     "@types/node": "22.20.5",
     "@types/pixelmatch": "5.2.6",
+    "@types/minimist": "1.2.5",
     "@types/pngjs": "6.0.5",
     "@typescript-eslint/eslint-plugin": "7.18.0",
     "@typescript-eslint/eslint-plugin-tslint": "7.0.2",

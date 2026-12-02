@@ -1,0 +1,50 @@
+name: Core E2E Tests
+
+on:
+  push:
+    branches:
+      - 'tradelab/**'
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24.23.0'
+
+      - name: Enable Corepack (pnpm)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chrome via Puppeteer
+        run: pnpm exec puppeteer browsers install chrome
+
+      - name: Build library
+        run: pnpm build
+
+      - name: Run E2E coverage
+        env:
+          NO_SANDBOX: 'true'
+        run: pnpm e2e:coverage
+
+      - name: Run E2E interactions
+        env:
+          NO_SANDBOX: 'true'
+        run: pnpm e2e:interactions
